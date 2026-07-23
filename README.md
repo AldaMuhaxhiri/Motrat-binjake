@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Motrat Binjake
 
-## Getting Started
+Next.js (App Router) + TypeScript + Tailwind CSS foundation.
 
-First, run the development server:
+## Structure
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```
+app/                 # routes, layouts, global styles
+components/
+  ui/                # reusable primitives (Button, Container, Section, Heading)
+  layout/            # site chrome (Header, Footer)
+  sections/          # page sections composed from UI primitives
+lib/                 # shared utilities
+constants/           # app-wide constants
+public/              # static assets
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`hooks/` and `types/` are intentional places to grow into — add them when you have real shared hooks or domain types.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run dev      # development server
+npm run build    # production build
+npm run start    # serve production build
+npm run lint     # eslint
+```
 
-## Learn More
+## Design tokens
 
-To learn more about Next.js, take a look at the following resources:
+Defined in `app/globals.css`:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `--primary` (`#0C1C25`) — main background
+- `--secondary` (`#B57158`) — buttons and accents
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Use via Tailwind arbitrary values, e.g. `bg-[var(--primary)]`, `bg-[var(--secondary)]`.
