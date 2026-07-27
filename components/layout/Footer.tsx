@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 
 import { Container } from "@/components/ui/Container";
@@ -6,86 +5,84 @@ import { Reveal } from "@/components/ui/Reveal";
 import { FOOTER_LINKS, SITE, SOCIAL_LINKS } from "@/constants/site";
 
 export function Footer() {
-  const year = new Date().getFullYear();
-
   return (
     <footer className="mt-auto border-t border-white/10 bg-[var(--primary)]">
-      <Container className="py-14 sm:py-16 lg:py-20 xl:pt-[161px] xl:pb-20">
+      <Container className="py-10 sm:py-12 lg:py-16 xl:pt-20 xl:pb-16">
         <Reveal>
-        <div className="grid grid-cols-1 items-start gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-12 xl:grid-cols-4 xl:gap-12">
-          <div className="flex flex-col items-start">
-            <Link
-              href="/"
-              className="transition-opacity hover:opacity-80"
-              aria-label={SITE.name}
-            >
-              <Image
-                src="/logobardh.svg"
-                alt={SITE.name}
-                width={192}
-                height={96}
-                className="h-20 w-auto sm:h-24 lg:h-28 xl:hidden"
-              />
-              <span className="hidden text-[12px] font-serif font-light uppercase tracking-[0.2em] text-white xl:block">
-                Motrat Binjake
-              </span>
-            </Link>
-            <p className="mt-4 max-w-[16rem] text-[12px] uppercase tracking-[0.18em] text-white/70 lg:max-w-sm xl:mt-12 xl:max-w-[12.5rem] xl:tracking-[0.2em]">
-              {SITE.tagline}
-            </p>
-          </div>
+          <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[1.3fr_1fr_2fr] xl:gap-12">
+            <div>
+            <div className="flex items-center">
+  <Link
+    href="/"
+    aria-label={SITE.name}
+    className="relative -translate-y-3 transition-opacity hover:opacity-80 xl:-translate-y-5"
+  >
+    <img
+      src="/logobardh.svg"
+      alt={SITE.name}
+      className="h-28 w-auto sm:h-32 lg:h-40 xl:h-48"
+    />
+  </Link>
+</div>
+            </div>
 
-          <div className="flex flex-col items-start">
-            <p className="mb-5 text-[12px] uppercase tracking-[0.28em] text-[var(--secondary)]">
-              Mansion
-            </p>
-            <ul className="flex flex-col gap-3 text-[12px] uppercase tracking-[0.16em] text-white/40">
-              {FOOTER_LINKS.map((link) => (
-                <li key={link.href + link.label}>
-                  <Link
-                    href={link.href}
-                    className="transition-opacity hover:opacity-70"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+            <div>
+              <p className="mb-5 text-[12px] uppercase tracking-[0.28em] text-[var(--secondary)]">
+                Mansion
+              </p>
 
-          <div className="flex flex-col items-start sm:col-span-2 lg:col-span-1 lg:items-end lg:text-right xl:col-span-2">
-            <p className="mb-5 text-[12px] uppercase tracking-[0.28em] text-[var(--secondary)]">
-              Location
-            </p>
-            <div className="flex flex-col gap-2 text-[12px] text-white/60 xl:tracking-[0.1em]">
-              <p className="max-w-xs lg:ml-auto lg:max-w-sm">{SITE.address}</p>
-              <a
-                href={`tel:${SITE.phone.replace(/\s/g, "")}`}
-                className="transition-opacity hover:opacity-70"
-              >
-                {SITE.phone}
-              </a>
+              <ul className="space-y-3 text-[12px] uppercase tracking-[0.16em] text-white/40">
+                {FOOTER_LINKS.map(({ href, label }) => (
+                  <li key={href}>
+                    <Link
+                      href={href}
+                      className="transition-opacity hover:opacity-70"
+                    >
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="lg:text-right">
+              <p className="mb-5 text-[12px] uppercase tracking-[0.28em] text-[var(--secondary)]">
+                Location
+              </p>
+
+              <div className="space-y-2 text-[12px] text-white/60 xl:tracking-[0.1em]">
+                <p className="max-w-xs lg:ml-auto lg:max-w-sm">
+                  {SITE.address}
+                </p>
+
+                <a
+                  href={`tel:${SITE.phone.replace(/\s/g, "")}`}
+                  className="transition-opacity hover:opacity-70"
+                >
+                  {SITE.phone}
+                </a>
+              </div>
             </div>
           </div>
-        </div>
         </Reveal>
       </Container>
 
-      <div className="border-t border-white/[0.05]">
+      <div className="border-t border-white/5">
         <Container className="flex flex-col gap-4 py-5 text-[12px] uppercase tracking-[0.3em] text-white/20 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {year} Estate {SITE.name}
+            © {new Date().getFullYear()} {SITE.name}
           </p>
+
           <div className="flex items-center gap-8">
-            {SOCIAL_LINKS.map((link) => (
+            {SOCIAL_LINKS.map(({ href, label }) => (
               <a
-                key={link.label}
-                href={link.href}
+                key={label}
+                href={href}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="transition-opacity hover:opacity-80"
               >
-                {link.label}
+                {label}
               </a>
             ))}
           </div>

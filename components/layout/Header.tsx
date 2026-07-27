@@ -15,9 +15,12 @@ export function Header() {
     const updateScrolledState = () => setIsScrolled(window.scrollY > 8);
 
     updateScrolledState();
-    window.addEventListener("scroll", updateScrolledState, { passive: true });
+    window.addEventListener("scroll", updateScrolledState, {
+      passive: true,
+    });
 
-    return () => window.removeEventListener("scroll", updateScrolledState);
+    return () =>
+      window.removeEventListener("scroll", updateScrolledState);
   }, []);
 
   useEffect(() => {
@@ -31,27 +34,31 @@ export function Header() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] transition-[background-color,backdrop-filter] duration-300 ${
-        isMenuOpen ? "bg-[#0c1c25]" : isScrolled ? "backdrop-blur-sm" : ""
+        isMenuOpen
+          ? "bg-[#0c1c25]"
+          : isScrolled
+            ? "backdrop-blur-sm"
+            : ""
       }`}
     >
       <Container className="relative z-20 flex h-16 items-center justify-between gap-4 sm:h-20 lg:h-24">
-        <Link
-          href="/"
-          className="relative z-10 shrink-0 transition-opacity hover:opacity-80"
-          aria-label={SITE.name}
-          onClick={() => setIsMenuOpen(false)}
-        >
-          <span className="relative block h-14 w-28 overflow-hidden sm:h-14 sm:w-36 lg:h-20 lg:w-44">
-            <Image
-              src="/logobardh.svg"
-              alt={SITE.name}
-              width={1314}
-              height={114}
-              priority
-              className="absolute left-1/2 top-1/2 w-[150px] max-w-none -translate-x-1/2 -translate-y-1/2 sm:w-[170px] lg:w-[205px]"
-            />
-          </span>
-        </Link>
+      <Link
+  href="/"
+  className="relative z-10 flex h-full shrink-0 items-center transition-opacity hover:opacity-80"
+  aria-label={SITE.name}
+  onClick={() => setIsMenuOpen(false)}
+>
+  <div className="relative w-28 sm:w-36 lg:w-44">
+    <Image
+      src="/logobardh.svg"
+      alt={SITE.name}
+      width={1314}
+      height={114}
+      priority
+      className="block h-auto w-full"
+    />
+  </div>
+</Link>
 
         <button
           type="button"
@@ -64,6 +71,7 @@ export function Header() {
           <span className="sr-only">
             {isMenuOpen ? "Mbyll menunë" : "Hap menunë"}
           </span>
+
           {isMenuOpen ? (
             <svg
               aria-hidden="true"

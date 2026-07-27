@@ -138,8 +138,8 @@ export function ContactSection() {
               icon={icons.mail}
               href={`mailto:${SITE.email}`}
             >
-              <p className="t-body break-all leading-relaxed text-white transition-opacity group-hover:opacity-80">
-                {SITE.email}
+              <p className="t-body text-[13px] leading-relaxed text-white transition-opacity group-hover:opacity-80 sm:text-[15px] lg:text-[14px] xl:text-[16px]">
+                {SITE.email.replace("@", "@\u200B")}
               </p>
             </ContactCard>
 

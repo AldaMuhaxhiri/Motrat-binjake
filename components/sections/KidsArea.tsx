@@ -37,9 +37,9 @@ export function KidsArea() {
           </div>
 
           <div className="flex max-w-xl flex-col gap-3 xl:max-w-[440px] xl:px-4">
-            <p className="t-eyebrow uppercase tracking-[0.28em] text-[var(--secondary)]">
+            {/* <p className="t-eyebrow uppercase tracking-[0.28em] text-[var(--secondary)]">
               — Femijet
-            </p>
+            </p> */}
             <Heading as="h2" size="md" className="font-normal">
               Kendi i Lojrave
             </Heading>

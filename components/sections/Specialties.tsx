@@ -32,7 +32,7 @@ const SPECIALTIES = [
     price: "€ 15.00",
   },
   {
-    image: "/specialty-specialitet.svg",
+    image: "/specialty-specialitet.png",
     name: "Specialitet i Shtëpisë",
     price: "€ 13.00",
   },
@@ -55,7 +55,7 @@ export function Specialties() {
             href="/menu"
             className="w-fit border-b border-[var(--secondary)] pb-1 text-[11px] uppercase tracking-[0.28em] text-[var(--secondary)] transition-opacity hover:opacity-80"
           >
-            Explore Full Menu
+            Shiko Menu të Plotë
           </Link>
         </div>
       </Container>

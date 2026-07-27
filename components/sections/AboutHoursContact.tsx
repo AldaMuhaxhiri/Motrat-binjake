@@ -77,9 +77,9 @@ export function AboutHoursContact() {
                 </span>
                 <a
                   href={`mailto:${SITE.email}`}
-                  className="break-all text-white transition-opacity hover:opacity-80"
+                  className="text-white transition-opacity hover:opacity-80"
                 >
-                  {SITE.email}
+                  {SITE.email.replace("@", "@\u200B")}
                 </a>
               </p>
             </div>

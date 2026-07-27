@@ -62,9 +62,11 @@ export function ContactPage() {
                     {...("external" in detail && detail.external
                       ? { target: "_blank", rel: "noopener noreferrer" }
                       : {})}
-                    className="break-words text-white transition-opacity hover:opacity-80"
+                    className="text-white transition-opacity hover:opacity-80"
                   >
-                    {detail.content}
+                    {detail.label === "E-mail"
+                      ? detail.content.replace("@", "@\u200B")
+                      : detail.content}
                   </a>
                 </div>
               ))}

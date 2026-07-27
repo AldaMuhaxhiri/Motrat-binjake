@@ -7,7 +7,7 @@ import { cn } from "@/lib/cn";
 
 const FEATURES = [
   {
-    image: "/ambient.jpeg",
+    image: "/test2.png",
     imageAlt: "Ambienti modern i restorantit Motrat Binjake",
     label: "Ambient Modern",
     title: "Gatime Tradicionale",
@@ -17,7 +17,7 @@ const FEATURES = [
     offsetClassName: "",
   },
   {
-    image: "/ambient1.png",
+    image: "/test.png",
     imageAlt: "Chef duke gatuar me flakë në kuzhinë",
     label: "Staf i Specializuar",
     title: "Përkushtim në çdo detaj",
@@ -65,9 +65,9 @@ export function About() {
               </div>
 
               <div className="flex flex-col gap-2">
-                <p className="t-eyebrow uppercase tracking-[0.28em] text-[var(--secondary)]">
+                {/* <p className="t-eyebrow uppercase tracking-[0.28em] text-[var(--secondary)]">
                   — {feature.label}
-                </p>
+                </p> */}
                 <Heading as="h3" size="sm" className="font-normal">
                   {feature.title}
                 </Heading>

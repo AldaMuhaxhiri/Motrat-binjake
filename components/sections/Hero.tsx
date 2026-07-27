@@ -39,9 +39,9 @@ export function Hero() {
       />
 
       <Container className="relative z-10 flex flex-col items-start gap-5 py-28 sm:gap-6 lg:py-32 xl:gap-8 xl:py-36">
-        <p className="t-eyebrow uppercase tracking-[0.35em] text-[var(--secondary)]">
+        {/* <p className="t-eyebrow uppercase tracking-[0.35em] text-[var(--secondary)]">
           Estate 1994
-        </p>
+        </p> */}
 
         <h1 className="max-w-3xl font-serif text-4xl italic leading-[1.1] text-white sm:text-5xl md:text-6xl lg:max-w-3xl lg:text-7xl xl:max-w-4xl xl:text-[84px] xl:leading-[72px] xl:tracking-[-0.02em]">
           Shija e traditës, ngrohtësia e familjes
@@ -49,10 +49,10 @@ export function Hero() {
 
         <div className="flex flex-wrap items-center gap-6 sm:gap-8 xl:gap-8">
           <Button variant="outline" href="/rreth-nesh">
-            The Experience
+            Rreth Nesh
           </Button>
 
-          <div className="flex items-center gap-3 text-white/80">
+          {/* <div className="flex items-center gap-3 text-white/80">
             <span
               className="h-px w-8 bg-[var(--secondary)] sm:w-10 xl:w-12"
               aria-hidden="true"
@@ -60,7 +60,7 @@ export function Hero() {
             <span className="t-eyebrow uppercase tracking-[0.28em]">
               Scroll to explore
             </span>
-          </div>
+          </div> */}
         </div>
       </Container>
     </section>
