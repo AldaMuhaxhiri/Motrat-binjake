@@ -11,19 +11,19 @@ export function AboutPhilosophy() {
       <Container>
         <div className="grid items-center gap-10 md:gap-12 lg:grid-cols-[1.08fr_1fr] lg:gap-20">
           <div className="flex flex-col items-start">
-            <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.32em] text-[var(--secondary)] sm:mb-5 sm:text-xs lg:text-[13px] lg:tracking-[0.3em]">
+            <p className="t-eyebrow mb-4 font-semibold uppercase tracking-[0.32em] text-[var(--secondary)] sm:mb-5 lg:tracking-[0.3em]">
               Kuzhina Jonë &amp; Filozofia
             </p>
             <Heading
               as="h2"
               size="md"
-              className="mb-6 max-w-xl font-normal leading-snug lg:mb-8 lg:max-w-none lg:text-[36px]"
+              className="mb-6 max-w-xl font-normal leading-snug lg:mb-8 lg:max-w-none"
             >
               Traditë familjare,
               <br />
               shije që na bashkojnë
             </Heading>
-            <div className="mb-8 max-w-lg space-y-5 text-sm leading-relaxed text-white/80 sm:mb-10 sm:text-base lg:max-w-none lg:text-base lg:leading-7">
+            <div className="t-body mb-8 max-w-lg space-y-5 leading-relaxed text-white/80 sm:mb-10 lg:max-w-none">
               <p>
                 Motrat Binjake është një biznes familjar i krijuar nga dashuria
                 për gatimet tradicionale dhe mikpritjen shqiptare. Synimi ynë
@@ -45,7 +45,7 @@ export function AboutPhilosophy() {
             </div>
             <Link
               href="/menu"
-              className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--secondary)] transition-opacity hover:opacity-80 sm:text-xs"
+              className="t-eyebrow inline-flex items-center gap-2 font-semibold uppercase tracking-[0.2em] text-[var(--secondary)] transition-opacity hover:opacity-80"
             >
               Eksploro Menunë
               <span aria-hidden="true">→</span>
@@ -62,7 +62,7 @@ export function AboutPhilosophy() {
                 sizes="(max-width: 1024px) 100vw, 45vw"
               />
             </div>
-            <figcaption className="mt-4 flex items-center gap-3 text-[11px] uppercase tracking-[0.2em] text-white">
+            <figcaption className="t-eyebrow mt-4 flex items-center gap-3 uppercase tracking-[0.2em] text-white">
               <span className="h-px w-8 shrink-0 bg-[var(--secondary)]" />
               Traditë dhe pasion në çdo pjatë
             </figcaption>

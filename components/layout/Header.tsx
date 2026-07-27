@@ -30,11 +30,11 @@ export function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,backdrop-filter] duration-300 ${
+      className={`fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] transition-[background-color,backdrop-filter] duration-300 ${
         isMenuOpen ? "bg-[#0c1c25]" : isScrolled ? "backdrop-blur-sm" : ""
       }`}
     >
-      <Container className="flex h-16 items-center justify-between gap-4 sm:h-20 lg:h-24">
+      <Container className="relative z-20 flex h-16 items-center justify-between gap-4 sm:h-20 lg:h-24">
         <Link
           href="/"
           className="relative z-10 shrink-0 transition-opacity hover:opacity-80"
@@ -55,7 +55,7 @@ export function Header() {
 
         <button
           type="button"
-          className="relative z-10 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:border-[var(--secondary)] hover:text-[var(--secondary)] lg:hidden"
+          className="relative z-30 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:border-[var(--secondary)] hover:text-[var(--secondary)] lg:hidden"
           aria-label={isMenuOpen ? "Mbyll menunë" : "Hap menunë"}
           aria-expanded={isMenuOpen}
           aria-controls="mobile-navigation"
@@ -97,7 +97,7 @@ export function Header() {
 
         <nav
           aria-label="Primary"
-          className="hidden min-w-0 flex-1 items-center justify-end gap-10 text-sm uppercase tracking-[0.22em] text-white/85 lg:flex xl:gap-12 xl:text-[11px] xl:tracking-[0.3em]"
+          className="hidden min-w-0 flex-1 items-center justify-end gap-10 text-[12px] uppercase tracking-[0.22em] text-white/85 lg:flex xl:gap-12 xl:tracking-[0.3em]"
         >
           {NAV_LINKS.map((link) => (
             <Link
@@ -114,10 +114,11 @@ export function Header() {
       <nav
         id="mobile-navigation"
         aria-label="Mobile primary"
-        className={`fixed inset-0 z-0 flex min-h-dvh overflow-y-auto bg-[#0c1c25] px-6 pb-12 pt-24 transition-all duration-300 sm:px-8 sm:pb-16 sm:pt-28 lg:hidden ${
+        aria-hidden={!isMenuOpen}
+        className={`fixed inset-0 z-10 flex min-h-dvh overflow-y-auto bg-[#0c1c25] px-6 pb-12 pt-24 transition-all duration-300 sm:px-8 sm:pb-16 sm:pt-28 lg:hidden ${
           isMenuOpen
-            ? "visible translate-y-0 opacity-100"
-            : "invisible -translate-y-2 opacity-0"
+            ? "visible translate-y-0 opacity-100 pointer-events-auto"
+            : "invisible -translate-y-2 opacity-0 pointer-events-none"
         }`}
       >
         <div className="my-auto mx-auto flex w-full max-w-md flex-col border-y border-white/10">
@@ -125,7 +126,7 @@ export function Header() {
             <Link
               key={link.href}
               href={link.href}
-              className="border-b border-white/10 py-6 text-center text-sm uppercase tracking-[0.28em] text-white transition-colors hover:text-[var(--secondary)]"
+              className="border-b border-white/10 py-6 text-center text-[12px] uppercase tracking-[0.28em] text-white transition-colors hover:text-[var(--secondary)]"
               onClick={() => setIsMenuOpen(false)}
             >
               {link.label}

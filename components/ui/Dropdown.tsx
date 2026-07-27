@@ -113,7 +113,7 @@ export function Dropdown({
   return (
     <div ref={rootRef} className={cn("relative flex flex-col gap-2", className)}>
       {label ? (
-        <span className="text-[11px] uppercase tracking-[0.28em] text-[var(--secondary)] sm:text-xs lg:text-sm">
+        <span className="t-eyebrow uppercase tracking-[0.28em] text-[var(--secondary)]">
           {label}
         </span>
       ) : null}
@@ -130,7 +130,7 @@ export function Dropdown({
         onClick={() => setOpen((isOpen) => !isOpen)}
         onKeyDown={handleKeyDown}
         className={cn(
-          "flex h-12 w-full items-center justify-between rounded-md border bg-transparent px-4 text-left text-sm outline-none transition-colors lg:h-14 lg:px-5 lg:text-base",
+          "t-body flex h-12 w-full items-center justify-between rounded-md border bg-transparent px-4 text-left outline-none transition-colors lg:h-14 lg:px-5",
           open
             ? "border-[var(--secondary)]/60"
             : "border-white/15 hover:border-white/25",
@@ -174,7 +174,7 @@ export function Dropdown({
                   onMouseEnter={() => setActiveIndex(index)}
                   onClick={() => selectOption(option, index)}
                   className={cn(
-                    "flex w-full px-4 py-2.5 text-left text-sm transition-colors lg:px-5 lg:py-3 lg:text-base",
+                    "t-body flex w-full px-4 py-2.5 text-left transition-colors lg:px-5 lg:py-3",
                     isActive || isSelected
                       ? "bg-white/10 text-white"
                       : "text-white/75 hover:bg-white/5 hover:text-white",

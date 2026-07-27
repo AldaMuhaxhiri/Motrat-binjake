@@ -26,7 +26,7 @@ const EVENTS = [
 ] as const;
 
 const fieldClassName =
-  "w-full border-b border-[rgba(181,113,88,0.3)] bg-transparent pb-2 text-sm font-light text-white placeholder:text-[#94acc880] outline-none transition-colors focus:border-[var(--secondary)]";
+  "t-body w-full border-b border-[rgba(181,113,88,0.3)] bg-transparent pb-2 font-light text-white placeholder:text-[#94acc880] outline-none transition-colors focus:border-[var(--secondary)]";
 
 export function EventsReservation() {
   return (
@@ -34,13 +34,13 @@ export function EventsReservation() {
       <Section spacing="lg">
         <Container>
           <div className="mb-12 max-w-[680px] lg:mb-20">
-            <p className="mb-5 text-xs font-medium uppercase tracking-[0.5em] text-[var(--secondary)]">
+            <p className="t-eyebrow mb-5 font-medium uppercase tracking-[0.5em] text-[var(--secondary)]">
               Eksperienca Ekskluzive
             </p>
-            <h2 className="font-serif text-3xl italic leading-tight text-white sm:text-4xl xl:text-[44px] xl:leading-[52px]">
+            <h2 className="t-title font-serif italic leading-tight text-white">
               Ngjarjet &amp; Organizimet tona
             </h2>
-            <p className="mt-5 text-sm font-light leading-relaxed tracking-wide text-[#e5d9c4] xl:text-[15px] xl:leading-6">
+            <p className="t-body mt-5 font-light leading-relaxed tracking-wide text-[#e5d9c4]">
               Nga mbrëmjet intime me muzikë të zgjedhur shqiptare, te degustimi
               i verërave tona të vjetra dhe darkat private të organizuara nën
               mbikëqyrjen e shefit tonë.
@@ -63,10 +63,10 @@ export function EventsReservation() {
                   />
                   <div className="absolute inset-0 bg-[var(--primary)]/40" aria-hidden="true" />
                 </div>
-                <h3 className="mt-6 font-serif text-2xl italic text-white">
+                <h3 className="t-card-title mt-6 font-serif italic text-white">
                   {event.title}
                 </h3>
-                <p className="mt-2 text-sm font-light leading-[22px] text-[#e5d9c4]">
+                <p className="t-body mt-2 font-light leading-relaxed text-[#e5d9c4]">
                   {event.description}
                 </p>
               </article>
@@ -79,28 +79,30 @@ export function EventsReservation() {
         <Container>
           <div className="grid items-center gap-12 xl:grid-cols-2 xl:gap-20">
             <div>
-              <p className="text-xs font-medium uppercase tracking-[0.5em] text-[var(--secondary)]">
+              <p className="t-eyebrow font-medium uppercase tracking-[0.5em] text-[var(--secondary)]">
                 Rezervoni Tavolinën Tuaj
               </p>
-              <h2 className="mt-5 font-serif text-3xl italic leading-tight text-white sm:text-4xl xl:text-[44px] xl:leading-[52px]">
+              <h2 className="t-title mt-5 font-serif italic leading-tight text-white">
                 Një vend i rezervuar
                 <br />
                 për artin e shijes
               </h2>
-              <p className="mt-8 max-w-xl text-base font-light leading-7 text-[#e5d9c4]">
-                Na lejoni t&apos;ju përgatisim një mbrëmje madhështore ku tradita
-                shqiptare shkrihet me profesionalizmin dhe komoditetin modern.
-              </p>
-              <div className="mt-6 space-y-2">
-                <p className="text-xs font-medium uppercase tracking-[0.25em] text-[var(--secondary)]">
-                  — Kontakt dhe asistencë
+              <div className="mt-8 hidden max-w-xl space-y-6 md:block">
+                <p className="t-body font-light leading-relaxed text-[#e5d9c4]">
+                  Na lejoni t&apos;ju përgatisim një mbrëmje madhështore ku tradita
+                  shqiptare shkrihet me profesionalizmin dhe komoditetin modern.
                 </p>
-                <p className="font-serif text-lg italic text-white">
-                  Telefon: +383 44 45 45 45
-                </p>
-                <p className="break-words font-serif text-lg italic text-white">
-                  Email: rezervimet@motratbinjake.com
-                </p>
+                <div className="space-y-2">
+                  <p className="t-eyebrow font-medium uppercase tracking-[0.25em] text-[var(--secondary)]">
+                    — Kontakt dhe asistencë
+                  </p>
+                  <p className="t-card-title font-serif italic text-white">
+                    Telefon: +383 44 45 45 45
+                  </p>
+                  <p className="t-card-title break-words font-serif italic text-white">
+                    Email: rezervimet@motratbinjake.com
+                  </p>
+                </div>
               </div>
             </div>
 
@@ -115,31 +117,41 @@ export function EventsReservation() {
                 value="Rezervim i ri nga faqja kryesore"
               />
               <input type="hidden" name="_template" value="table" />
-              <h3 className="font-serif text-2xl italic text-white xl:text-[28px]">
+              <h3 className="t-title font-serif italic text-white">
                 Detajet e Rezervimit
               </h3>
               <div className="mt-8 grid gap-7">
-                <label className="grid gap-2 text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--secondary)]">
-                  Emri &amp; Mbiemri
+                <label className="grid gap-2">
+                  <span className="t-eyebrow font-medium uppercase tracking-[0.2em] text-[var(--secondary)]">
+                    Emri &amp; Mbiemri
+                  </span>
                   <input className={fieldClassName} name="name" placeholder="P.sh. Kastriot Berisha" />
                 </label>
                 <div className="grid gap-7 sm:grid-cols-2">
-                  <label className="grid gap-2 text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--secondary)]">
-                    Numri i të ftuarve
+                  <label className="grid gap-2">
+                    <span className="t-eyebrow font-medium uppercase tracking-[0.2em] text-[var(--secondary)]">
+                      Numri i të ftuarve
+                    </span>
                     <input className={fieldClassName} name="guests" placeholder="4 Persona" />
                   </label>
-                  <label className="grid gap-2 text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--secondary)]">
-                    Data
+                  <label className="grid gap-2">
+                    <span className="t-eyebrow font-medium uppercase tracking-[0.2em] text-[var(--secondary)]">
+                      Data
+                    </span>
                     <input className={fieldClassName} name="date" placeholder="Zgjidh Datën" />
                   </label>
                 </div>
                 <div className="grid gap-7 sm:grid-cols-2">
-                  <label className="grid gap-2 text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--secondary)]">
-                    Ora
+                  <label className="grid gap-2">
+                    <span className="t-eyebrow font-medium uppercase tracking-[0.2em] text-[var(--secondary)]">
+                      Ora
+                    </span>
                     <input className={fieldClassName} name="time" placeholder="20:00" />
                   </label>
-                  <label className="grid gap-2 text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--secondary)]">
-                    Zona e Preferuar
+                  <label className="grid gap-2">
+                    <span className="t-eyebrow font-medium uppercase tracking-[0.2em] text-[var(--secondary)]">
+                      Zona e Preferuar
+                    </span>
                     <input className={fieldClassName} name="area" placeholder="Mansion / Terrace" />
                   </label>
                 </div>

@@ -25,9 +25,9 @@ const variantClasses: Record<ButtonVariant, string> = {
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: "h-9 px-4 text-[11px]",
-  md: "h-10 px-5 text-xs lg:h-11 lg:px-6",
-  lg: "h-11 px-7 text-sm lg:h-12 lg:px-8",
+  sm: "h-9 px-4",
+  md: "h-10 px-5 lg:h-11 lg:px-6",
+  lg: "h-11 px-7 lg:h-12 lg:px-8",
 };
 
 export function Button({
@@ -40,7 +40,7 @@ export function Button({
   ...props
 }: ButtonProps) {
   const classes = cn(
-    "inline-flex items-center justify-center gap-2 rounded-none font-medium uppercase tracking-[0.22em] transition-colors",
+    "inline-flex items-center justify-center gap-2 rounded-none t-eyebrow font-medium uppercase tracking-[0.22em] transition-colors",
     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--primary)]",
     "disabled:pointer-events-none disabled:opacity-50",
     variantClasses[variant],

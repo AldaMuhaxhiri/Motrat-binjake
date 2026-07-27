@@ -7,7 +7,7 @@ import { cn } from "@/lib/cn";
 
 const FEATURES = [
   {
-    image: "/ambient.svg",
+    image: "/ambient.jpeg",
     imageAlt: "Ambienti modern i restorantit Motrat Binjake",
     label: "Ambient Modern",
     title: "Gatime Tradicionale",
@@ -17,14 +17,14 @@ const FEATURES = [
     offsetClassName: "",
   },
   {
-    image: "/kuzhina.svg",
+    image: "/ambient1.png",
     imageAlt: "Chef duke gatuar me flakë në kuzhinë",
     label: "Staf i Specializuar",
     title: "Përkushtim në çdo detaj",
     description:
       "Stafi ynë profesional kujdeset që çdo vizitë të shoqërohet me shërbim të përzemërt, korrekt dhe një përvojë të këndshme.",
-    imageClassName: "aspect-[440/549]",
-    offsetClassName: "md:mt-16 xl:mt-24",
+    imageClassName: "aspect-[440/645]",
+    offsetClassName: "",
   },
 ] as const;
 
@@ -33,10 +33,10 @@ export function About() {
     <Section id="rreth-nesh" spacing="lg" className="bg-[var(--primary)]">
       <Container>
         <div className="mx-auto mb-16 max-w-3xl text-center sm:mb-20 lg:mb-20">
-          <p className="mb-5 text-[10px] uppercase tracking-[0.3em] text-[var(--secondary)] sm:text-[11px]">
+          <p className="t-eyebrow mb-5 uppercase tracking-[0.3em] text-[var(--secondary)]">
             Restaurant Tradicional • Prishtinë
           </p>
-          <p className="mx-auto max-w-2xl text-base italic leading-relaxed text-white/75 sm:text-[17px] xl:max-w-3xl xl:font-[var(--font-playfair)] xl:text-lg xl:leading-8">
+          <p className="t-body mx-auto max-w-2xl italic leading-relaxed text-white/75 xl:max-w-3xl xl:font-[var(--font-playfair)]">
             Te Motrat Binjake, çdo pjatë përgatitet me kujdes sipas recetave
             tradicionale shqiptare. Përjetoni shijen autentike të kuzhinës sonë
             në një ambient të ngrohtë dhe familjar.
@@ -65,13 +65,13 @@ export function About() {
               </div>
 
               <div className="flex flex-col gap-2">
-                <p className="text-[11px] uppercase tracking-[0.28em] text-[var(--secondary)] xl:text-base xl:tracking-[0.3em]">
+                <p className="t-eyebrow uppercase tracking-[0.28em] text-[var(--secondary)]">
                   — {feature.label}
                 </p>
-                <Heading as="h3" size="sm" className="font-normal xl:text-base">
+                <Heading as="h3" size="sm" className="font-normal">
                   {feature.title}
                 </Heading>
-                <p className="max-w-md text-sm leading-relaxed text-white/65 lg:max-w-lg lg:text-base xl:text-base xl:leading-[26px]">
+                <p className="t-body max-w-md leading-relaxed text-white/65 lg:max-w-lg">
                   {feature.description}
                 </p>
               </div>

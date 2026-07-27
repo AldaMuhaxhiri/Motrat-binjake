@@ -11,7 +11,7 @@ export function ReservationMenuPromo() {
       <Container>
         <div className="grid items-stretch gap-10 md:gap-12 lg:grid-cols-2 lg:gap-16 xl:gap-20">
           <div className="flex flex-col items-start">
-            <p className="mb-4 text-[11px] uppercase tracking-[0.32em] text-[var(--secondary)] sm:mb-5 sm:text-xs">
+            <p className="t-eyebrow mb-4 uppercase tracking-[0.32em] text-[var(--secondary)] sm:mb-5">
               Përjetoni shijen autentike
             </p>
             <Heading
@@ -22,7 +22,7 @@ export function ReservationMenuPromo() {
               Menuja jonë ofron një varietet të specialiteteve tradicionale dhe
               të tjera, të përgatitura me përbërës të freskët.
             </Heading>
-            <p className="mb-8 max-w-lg text-sm leading-relaxed text-white/70 sm:mb-10 sm:text-base lg:mb-12 lg:max-w-xl lg:text-lg">
+            <p className="t-body mb-8 max-w-lg leading-relaxed text-white/70 sm:mb-10 lg:mb-12 lg:max-w-xl">
               Çdo pjatë në restaurantin tonë tregon një histori të veçantë
               trashëgimie, e përgatitur me pasion dhe me standardet më të larta
               të cilësisë nga shefat tanë të shquar.

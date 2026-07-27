@@ -1,28 +1,49 @@
+"use client";
+
+import { useEffect, useRef, type ReactNode } from "react";
+
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 
 export function Hero() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    video.play().catch(() => {
+      // Autoplay can be blocked until the next user gesture.
+    });
+  }, []);
+
   return (
-    <section className="relative flex min-h-[640px] items-center overflow-hidden">
+    <section className="relative isolate flex min-h-[640px] items-center overflow-hidden bg-[var(--primary)]">
       <video
-        className="absolute inset-0 h-full w-full object-cover"
+        ref={videoRef}
+        className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover"
         autoPlay
         muted
         loop
         playsInline
+        preload="auto"
+        poster="/hero-home.png"
         aria-hidden="true"
       >
         <source src="/herovideo.mp4" type="video/mp4" />
       </video>
 
-      <div className="absolute inset-0 bg-[#00000091]" aria-hidden="true" />
+      <div
+        className="absolute inset-0 z-[1] bg-[#00000091]"
+        aria-hidden="true"
+      />
 
       <Container className="relative z-10 flex flex-col items-start gap-5 py-28 sm:gap-6 lg:py-32 xl:gap-8 xl:py-36">
-        <p className="text-xs uppercase tracking-[0.35em] text-[var(--secondary)] lg:text-sm xl:text-[11px] xl:tracking-[0.5em]">
+        <p className="t-eyebrow uppercase tracking-[0.35em] text-[var(--secondary)]">
           Estate 1994
         </p>
 
-        <h1 className="max-w-3xl font-serif text-3xl italic leading-[1.1] text-white sm:text-4xl md:text-5xl lg:max-w-3xl lg:text-5xl xl:max-w-4xl xl:text-[64px] xl:leading-[72px] xl:tracking-[-0.02em]">
+        <h1 className="max-w-3xl font-serif text-4xl italic leading-[1.1] text-white sm:text-5xl md:text-6xl lg:max-w-3xl lg:text-7xl xl:max-w-4xl xl:text-[84px] xl:leading-[72px] xl:tracking-[-0.02em]">
           Shija e traditës, ngrohtësia e familjes
         </h1>
 
@@ -36,7 +57,7 @@ export function Hero() {
               className="h-px w-8 bg-[var(--secondary)] sm:w-10 xl:w-12"
               aria-hidden="true"
             />
-            <span className="text-[11px] uppercase tracking-[0.28em] xl:text-sm xl:tracking-[0.2em]">
+            <span className="t-eyebrow uppercase tracking-[0.28em]">
               Scroll to explore
             </span>
           </div>

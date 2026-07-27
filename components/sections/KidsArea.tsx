@@ -37,13 +37,13 @@ export function KidsArea() {
           </div>
 
           <div className="flex max-w-xl flex-col gap-3 xl:max-w-[440px] xl:px-4">
-            <p className="text-[11px] uppercase tracking-[0.28em] text-[var(--secondary)] xl:text-base xl:tracking-[0.3em]">
+            <p className="t-eyebrow uppercase tracking-[0.28em] text-[var(--secondary)]">
               — Femijet
             </p>
-            <Heading as="h2" size="md" className="font-normal xl:text-base">
+            <Heading as="h2" size="md" className="font-normal">
               Kendi i Lojrave
             </Heading>
-            <p className="text-sm leading-relaxed text-white/65 sm:text-base xl:text-base xl:leading-[26px]">
+            <p className="t-body leading-relaxed text-white/65">
               Një hapësirë e dedikuar për argëtimin e më të vegjëlve, që
               familjet të shijojnë kohën e tyre me qetësi.
             </p>

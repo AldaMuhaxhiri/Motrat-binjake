@@ -23,18 +23,14 @@ export function AboutHoursContact() {
       <Container>
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-20 xl:gap-[120px]">
           <div>
-            <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.32em] text-[var(--secondary)] sm:text-xs lg:text-[13px] lg:tracking-[0.3em]">
+            <p className="t-eyebrow mb-4 font-semibold uppercase tracking-[0.32em] text-[var(--secondary)] sm:mb-8 lg:tracking-[0.3em]">
               Vendi ku koha ndalon
             </p>
-            <Heading
-              as="h2"
-              size="md"
-              className="mb-8 font-normal sm:mb-10 lg:text-[32px]"
-            >
+            <Heading as="h2" size="md" className="mb-8 font-normal sm:mb-10">
               Orari i Punës
             </Heading>
 
-            <ul className="flex max-w-md flex-col text-sm text-white lg:text-[14px]">
+            <ul className="t-body flex max-w-md flex-col text-white">
               {HOURS.map((item, index) => (
                 <li
                   key={item.day}
@@ -50,26 +46,22 @@ export function AboutHoursContact() {
           </div>
 
           <div>
-            <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.32em] text-[var(--secondary)] sm:text-xs lg:text-[13px] lg:tracking-[0.3em]">
+            <p className="t-eyebrow mb-4 font-semibold uppercase tracking-[0.32em] text-[var(--secondary)] sm:mb-8 lg:tracking-[0.3em]">
               Na kontaktoni
             </p>
-            <Heading
-              as="h2"
-              size="md"
-              className="mb-8 font-normal sm:mb-10 lg:text-[32px]"
-            >
+            <Heading as="h2" size="md" className="mb-8 font-normal sm:mb-10">
               Na Gjeni Këtu
             </Heading>
 
-            <div className="mb-10 grid gap-x-5 gap-y-5 text-sm sm:text-base lg:grid-cols-1 lg:gap-y-4 lg:text-base">
+            <div className="t-body mb-10 grid gap-x-5 gap-y-5 lg:grid-cols-1 lg:gap-y-4">
               <p className="contents">
-                <span className="uppercase tracking-[0.18em] text-[var(--secondary)]">
+                <span className="t-eyebrow uppercase tracking-[0.18em] text-[var(--secondary)]">
                   Adresa
                 </span>
                 <span className="text-white">{SITE.address}</span>
               </p>
               <p className="contents">
-                <span className="uppercase tracking-[0.18em] text-[var(--secondary)]">
+                <span className="t-eyebrow uppercase tracking-[0.18em] text-[var(--secondary)]">
                   Telefoni
                 </span>
                 <a
@@ -80,7 +72,7 @@ export function AboutHoursContact() {
                 </a>
               </p>
               <p className="contents">
-                <span className="uppercase tracking-[0.18em] text-[var(--secondary)]">
+                <span className="t-eyebrow uppercase tracking-[0.18em] text-[var(--secondary)]">
                   E-mail
                 </span>
                 <a
@@ -92,22 +84,18 @@ export function AboutHoursContact() {
               </p>
             </div>
 
-            <div className="max-w-md rounded border border-[rgba(181,113,88,0.2)] p-6 sm:p-8 lg:max-w-lg lg:p-6">
-              <h3 className="mb-3 font-serif text-xl text-white">
+            {/* <div className="max-w-md rounded border border-[rgba(181,113,88,0.2)] p-6 sm:p-8 lg:max-w-lg lg:p-6">
+              <h3 className="t-card-title mb-3 font-serif text-white">
                 Dëshironi një tryezë të rezervuar?
               </h3>
-              <p className="mb-6 text-sm leading-relaxed text-white/70 sm:text-base">
+              <p className="t-body mb-6 leading-relaxed text-white/70">
                 Siguroni vendin tuaj për një mbrëmje të paharrueshme
                 gastronomike.
               </p>
-              <Button
-                variant="primary"
-                href="/rezervo"
-                className="h-10 px-6 text-[11px] text-[var(--primary)]"
-              >
+              <Button variant="primary" href="/rezervo" className="h-10 px-6 text-[var(--primary)]">
                 Rezervo Tani
               </Button>
-            </div>
+            </div> */}
           </div>
         </div>
       </Container>

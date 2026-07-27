@@ -1,25 +1,40 @@
-import Image from "next/image";
 import Link from "next/link";
 
+import { SpecialtiesCarousel } from "@/components/sections/SpecialtiesCarousel";
 import { Container } from "@/components/ui/Container";
 import { Heading } from "@/components/ui/Heading";
 import { Section } from "@/components/ui/Section";
 
 const SPECIALTIES = [
   {
-    image: "/specialty-tave-kosi.jpg",
+    image: "/specialty-skara.png",
+    name: "Pjata e Skarës",
+    price: "€ 14.00",
+  },
+  {
+    image: "/specialty-pasta.png",
+    name: "Pasta Tradicionale",
+    price: "€ 11.00",
+  },
+  {
+    image: "/specialty-tave-kosi.svg",
     name: "Tavë Kosi Elbasani",
     price: "€ 12.50",
   },
   {
-    image: "/specialty-meze.jpg",
+    image: "/specialty-meze.svg",
     name: "Meze e Zgjedhur",
     price: "€ 9.00",
   },
   {
-    image: "/specialty-fli.jpg",
+    image: "/specialty-fli.svg",
     name: "Fli me Saç",
     price: "€ 15.00",
+  },
+  {
+    image: "/specialty-specialitet.svg",
+    name: "Specialitet i Shtëpisë",
+    price: "€ 13.00",
   },
 ] as const;
 
@@ -30,11 +45,10 @@ export function Specialties() {
         <div className="mb-12 flex flex-col gap-4 sm:mb-16 sm:flex-row sm:items-end sm:justify-between lg:mb-20 xl:mb-40">
           <div>
             <p className="mb-2 text-[11px] uppercase tracking-[0.32em] text-[var(--secondary)] xl:text-base xl:tracking-[0.4em]">
-              Selected
+            Te preferuarat 
             </p>
             <Heading as="h2" size="md" className="italic font-normal xl:text-base">
-              Seasonal Specialties
-            </Heading>
+            Specialitetet            </Heading>
           </div>
 
           <Link
@@ -44,29 +58,9 @@ export function Specialties() {
             Explore Full Menu
           </Link>
         </div>
-
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10 xl:gap-24">
-          {SPECIALTIES.map((item) => (
-            <article key={item.name} className="mx-auto flex w-full max-w-[25rem] flex-col gap-4 xl:max-w-none">
-              <div className="relative aspect-square w-full overflow-hidden">
-                <Image
-                  src={item.image}
-                  alt={item.name}
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                />
-              </div>
-              <div className="text-center">
-                <h3 className="mb-1 font-serif text-sm uppercase tracking-[0.12em] text-white sm:text-base lg:text-lg xl:pt-4 xl:text-[18px]">
-                  {item.name}
-                </h3>
-                <p className="text-sm text-[var(--secondary)] xl:text-base xl:tracking-[0.2em]">{item.price}</p>
-              </div>
-            </article>
-          ))}
-        </div>
       </Container>
+
+      <SpecialtiesCarousel items={SPECIALTIES} />
     </Section>
   );
 }

@@ -1,5 +1,7 @@
 import Image from "next/image";
 
+import { Reveal } from "@/components/ui/Reveal";
+
 export function MenuHero() {
   return (
     <section className="relative flex min-h-[80dvh] items-center justify-center overflow-hidden sm:min-h-[85dvh] lg:min-h-[75dvh] xl:min-h-[70dvh]">
@@ -13,7 +15,7 @@ export function MenuHero() {
         aria-hidden="true"
       />
 
-      <div className="relative z-10 mx-auto flex max-w-3xl flex-col items-center px-4 pt-20 text-center sm:px-6 lg:max-w-4xl lg:px-8 lg:pt-24">
+      <Reveal className="relative z-10 mx-auto flex max-w-3xl flex-col items-center px-4 pt-20 text-center sm:px-6 lg:max-w-4xl lg:px-8 lg:pt-24">
         <p className="mb-4 text-[11px] uppercase tracking-[0.35em] text-[var(--secondary)] sm:mb-5 sm:text-xs md:text-sm">
           Restaurant Tradicionale
         </p>
@@ -28,7 +30,7 @@ export function MenuHero() {
           me kujdes, me receta tradicionale dhe përbërës të freskët, për të
           garantuar cilësi të qëndrueshme.
         </p>
-      </div>
+      </Reveal>
     </section>
   );
 }
