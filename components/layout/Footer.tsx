@@ -28,7 +28,7 @@ export function Footer() {
 
             <div>
               <p className="mb-5 text-[12px] uppercase tracking-[0.28em] text-[var(--secondary)]">
-                Mansion
+              Faqet
               </p>
 
               <ul className="space-y-3 text-[12px] uppercase tracking-[0.16em] text-white/40">
@@ -47,7 +47,7 @@ export function Footer() {
 
             <div className="lg:text-right">
               <p className="mb-5 text-[12px] uppercase tracking-[0.28em] text-[var(--secondary)]">
-                Location
+                Lokacioni
               </p>
 
               <div className="space-y-2 text-[12px] text-white/60 xl:tracking-[0.1em]">
@@ -68,12 +68,24 @@ export function Footer() {
       </Container>
 
       <div className="border-t border-white/5">
-        <Container className="flex flex-col gap-4 py-5 text-[12px] uppercase tracking-[0.3em] text-white/20 sm:flex-row sm:items-center sm:justify-between">
-          <p>
+        <Container className="grid grid-cols-1 gap-4 py-5 text-[12px] uppercase tracking-[0.3em] text-white/20 sm:grid-cols-3 sm:items-center">
+          <p className="text-center sm:text-left">
             © {new Date().getFullYear()} {SITE.name}
           </p>
 
-          <div className="flex items-center gap-8">
+          <p className="text-center normal-case tracking-normal">
+            Powered by{" "}
+            <a
+              href="https://www.tarantula-ks.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[var(--secondary)] transition-opacity hover:opacity-80"
+            >
+              Tarantula
+            </a>
+          </p>
+
+          <div className="flex items-center justify-center gap-8 sm:justify-end">
             {SOCIAL_LINKS.map(({ href, label }) => (
               <a
                 key={label}
