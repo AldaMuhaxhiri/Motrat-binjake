@@ -9,9 +9,9 @@ type SectionProps = HTMLAttributes<HTMLElement> & {
 };
 
 const spacingClasses = {
-  sm: "py-12 sm:py-16",
-  md: "py-16 sm:py-24",
-  lg: "py-24 sm:py-32",
+  sm: "py-12 sm:py-16 lg:py-20",
+  md: "py-16 sm:py-20 lg:py-20 xl:py-24",
+  lg: "py-20 sm:py-24 lg:py-24 xl:py-28",
 } as const;
 
 export function Section({

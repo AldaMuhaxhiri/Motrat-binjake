@@ -12,44 +12,38 @@ const FEATURES = [
     label: "Ambient Modern",
     title: "Gatime Tradicionale",
     description:
-      "Honoring centuries-old recipes with ingredients sourced from our private local estates.",
-    imageClassName: "aspect-[3/4]",
+      "Një ambient i ngrohtë dhe mikpritës, i krijuar për dreka familjare, darka me miq dhe momente të veçanta.",
+    imageClassName: "aspect-[440/645]",
     offsetClassName: "",
   },
   {
     image: "/kuzhina.svg",
     imageAlt: "Chef duke gatuar me flakë në kuzhinë",
     label: "Staf i Specializuar",
-    title: "Ambient Modern",
+    title: "Përkushtim në çdo detaj",
     description:
-      "Where architectural silence meets the warmth of historical Albanian roots.",
-    imageClassName: "aspect-[4/5]",
-    offsetClassName: "md:mt-24",
+      "Stafi ynë profesional kujdeset që çdo vizitë të shoqërohet me shërbim të përzemërt, korrekt dhe një përvojë të këndshme.",
+    imageClassName: "aspect-[440/549]",
+    offsetClassName: "md:mt-16 xl:mt-24",
   },
 ] as const;
 
 export function About() {
   return (
-    <Section
-      id="rreth-nesh"
-      spacing="lg"
-      className="bg-[var(--primary)]"
-    >
+    <Section id="rreth-nesh" spacing="lg" className="bg-[var(--primary)]">
       <Container>
-        <div className="mx-auto mb-16 max-w-3xl text-center sm:mb-20">
-          <p className="mb-5 text-[11px] uppercase tracking-[0.32em] text-[var(--secondary)] sm:text-xs">
+        <div className="mx-auto mb-16 max-w-3xl text-center sm:mb-20 lg:mb-20">
+          <p className="mb-5 text-[10px] uppercase tracking-[0.3em] text-[var(--secondary)] sm:text-[11px]">
             Restaurant Tradicional • Prishtinë
           </p>
-          <Heading as="h2" size="lg" className="mb-5 italic font-normal">
-            Shije Tradicionale, Mikpritje Shqiptare
-          </Heading>
-          <p className="mx-auto max-w-2xl text-base italic leading-relaxed text-white/75 sm:text-lg">
-            Përjetoni gatimet tradicionale, të përgatitura me kujdes dhe të
-            shërbyera në një ambient të ngrohtë e familjar.
+          <p className="mx-auto max-w-2xl text-base italic leading-relaxed text-white/75 sm:text-[17px] xl:max-w-3xl xl:font-[var(--font-playfair)] xl:text-lg xl:leading-8">
+            Te Motrat Binjake, çdo pjatë përgatitet me kujdes sipas recetave
+            tradicionale shqiptare. Përjetoni shijen autentike të kuzhinës sonë
+            në një ambient të ngrohtë dhe familjar.
           </p>
         </div>
 
-        <div className="grid gap-12 md:grid-cols-2 md:gap-10 lg:gap-16">
+        <div className="grid gap-12 md:grid-cols-2 md:gap-12 lg:gap-20 xl:gap-40">
           {FEATURES.map((feature) => (
             <article
               key={feature.label}
@@ -71,13 +65,13 @@ export function About() {
               </div>
 
               <div className="flex flex-col gap-2">
-                <p className="text-[11px] uppercase tracking-[0.28em] text-[var(--secondary)]">
+                <p className="text-[11px] uppercase tracking-[0.28em] text-[var(--secondary)] xl:text-base xl:tracking-[0.3em]">
                   — {feature.label}
                 </p>
-                <Heading as="h3" size="sm" className="font-normal">
+                <Heading as="h3" size="sm" className="font-normal xl:text-base">
                   {feature.title}
                 </Heading>
-                <p className="max-w-sm text-sm leading-relaxed text-white/65">
+                <p className="max-w-md text-sm leading-relaxed text-white/65 lg:max-w-lg lg:text-base xl:text-base xl:leading-[26px]">
                   {feature.description}
                 </p>
               </div>

@@ -33,11 +33,11 @@ export function ContactSection() {
           </Heading>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-3 md:gap-5">
+        <div className="mx-auto grid max-w-5xl gap-4 md:grid-cols-3 md:gap-5 lg:gap-8">
           {CONTACT_CARDS.map((card) => (
             <div
               key={card.label}
-              className="rounded-md border border-white/10 px-6 py-7 sm:px-7 sm:py-8"
+              className="min-w-0 rounded-md border border-white/10 px-6 py-7 sm:px-7 sm:py-8 lg:px-10 lg:py-10"
             >
               <p className="mb-4 text-[11px] uppercase tracking-[0.28em] text-[var(--secondary)]">
                 {card.label}
@@ -45,12 +45,12 @@ export function ContactSection() {
               {"href" in card && card.href ? (
                 <a
                   href={card.href}
-                  className="text-sm leading-relaxed text-white transition-opacity hover:opacity-80 sm:text-base"
+                  className="break-words text-sm leading-relaxed text-white transition-opacity hover:opacity-80 sm:text-base lg:text-lg"
                 >
                   {card.content}
                 </a>
               ) : (
-                <p className="text-sm leading-relaxed text-white sm:text-base">
+                <p className="text-sm leading-relaxed text-white sm:text-base lg:text-lg">
                   {card.content}
                 </p>
               )}

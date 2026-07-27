@@ -16,47 +16,60 @@ const HOURS = [
 
 export function AboutHoursContact() {
   return (
-    <Section spacing="lg" className="bg-[var(--primary)]">
+    <Section
+      spacing="lg"
+      className="border-y border-white/[0.05] bg-[var(--primary)] lg:py-[100px]"
+    >
       <Container>
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16 xl:gap-24">
+        <div className="grid gap-12 lg:grid-cols-2 lg:gap-20 xl:gap-[120px]">
           <div>
-            <p className="mb-4 text-[11px] uppercase tracking-[0.32em] text-[var(--secondary)] sm:text-xs">
+            <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.32em] text-[var(--secondary)] sm:text-xs lg:text-[13px] lg:tracking-[0.3em]">
               Vendi ku koha ndalon
             </p>
-            <Heading as="h2" size="md" className="mb-8 font-normal sm:mb-10">
+            <Heading
+              as="h2"
+              size="md"
+              className="mb-8 font-normal sm:mb-10 lg:text-[32px]"
+            >
               Orari i Punës
             </Heading>
 
-            <ul className="flex flex-col">
-              {HOURS.map((item) => (
+            <ul className="flex max-w-md flex-col text-sm text-white lg:text-[14px]">
+              {HOURS.map((item, index) => (
                 <li
                   key={item.day}
-                  className="flex items-center justify-between gap-4 border-b border-white/10 py-4 text-sm text-white sm:text-base"
+                  className={`flex items-center justify-between gap-6 py-3.5 whitespace-nowrap sm:py-4 ${
+                    index !== 0 ? "border-t border-white/[0.08]" : ""
+                  }`}
                 >
                   <span>{item.day}</span>
-                  <span className="text-white/80">{item.time}</span>
+                  <time>{item.time}</time>
                 </li>
               ))}
             </ul>
           </div>
 
           <div>
-            <p className="mb-4 text-[11px] uppercase tracking-[0.32em] text-[var(--secondary)] sm:text-xs">
+            <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.32em] text-[var(--secondary)] sm:text-xs lg:text-[13px] lg:tracking-[0.3em]">
               Na kontaktoni
             </p>
-            <Heading as="h2" size="md" className="mb-8 font-normal sm:mb-10">
+            <Heading
+              as="h2"
+              size="md"
+              className="mb-8 font-normal sm:mb-10 lg:text-[32px]"
+            >
               Na Gjeni Këtu
             </Heading>
 
-            <div className="mb-10 space-y-5 text-sm sm:text-base">
-              <p>
-                <span className="mr-2 uppercase tracking-[0.18em] text-[var(--secondary)]">
+            <div className="mb-10 grid gap-x-5 gap-y-5 text-sm sm:text-base lg:grid-cols-1 lg:gap-y-4 lg:text-base">
+              <p className="contents">
+                <span className="uppercase tracking-[0.18em] text-[var(--secondary)]">
                   Adresa
                 </span>
                 <span className="text-white">{SITE.address}</span>
               </p>
-              <p>
-                <span className="mr-2 uppercase tracking-[0.18em] text-[var(--secondary)]">
+              <p className="contents">
+                <span className="uppercase tracking-[0.18em] text-[var(--secondary)]">
                   Telefoni
                 </span>
                 <a
@@ -66,8 +79,8 @@ export function AboutHoursContact() {
                   {SITE.phone}
                 </a>
               </p>
-              <p>
-                <span className="mr-2 uppercase tracking-[0.18em] text-[var(--secondary)]">
+              <p className="contents">
+                <span className="uppercase tracking-[0.18em] text-[var(--secondary)]">
                   E-mail
                 </span>
                 <a
@@ -79,15 +92,19 @@ export function AboutHoursContact() {
               </p>
             </div>
 
-            <div className="rounded-md border border-white/10 p-6 sm:p-8">
-              <h3 className="mb-3 text-xl text-white sm:text-2xl">
+            <div className="max-w-md rounded border border-[rgba(181,113,88,0.2)] p-6 sm:p-8 lg:max-w-lg lg:p-6">
+              <h3 className="mb-3 font-serif text-xl text-white">
                 Dëshironi një tryezë të rezervuar?
               </h3>
               <p className="mb-6 text-sm leading-relaxed text-white/70 sm:text-base">
                 Siguroni vendin tuaj për një mbrëmje të paharrueshme
                 gastronomike.
               </p>
-              <Button variant="primary" href="/rezervo">
+              <Button
+                variant="primary"
+                href="/rezervo"
+                className="h-10 px-6 text-[11px] text-[var(--primary)]"
+              >
                 Rezervo Tani
               </Button>
             </div>

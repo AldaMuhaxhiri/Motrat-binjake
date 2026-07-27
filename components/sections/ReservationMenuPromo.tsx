@@ -9,7 +9,7 @@ export function ReservationMenuPromo() {
   return (
     <Section spacing="lg" className="bg-[var(--primary)]">
       <Container>
-        <div className="grid items-center gap-10 md:gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-14 xl:gap-20">
+        <div className="grid items-stretch gap-10 md:gap-12 lg:grid-cols-2 lg:gap-16 xl:gap-20">
           <div className="flex flex-col items-start">
             <p className="mb-4 text-[11px] uppercase tracking-[0.32em] text-[var(--secondary)] sm:mb-5 sm:text-xs">
               Përjetoni shijen autentike
@@ -22,17 +22,17 @@ export function ReservationMenuPromo() {
               Menuja jonë ofron një varietet të specialiteteve tradicionale dhe
               të tjera, të përgatitura me përbërës të freskët.
             </Heading>
-            <p className="mb-8 max-w-lg text-sm leading-relaxed text-white/70 sm:mb-10 sm:text-base lg:mb-12">
+            <p className="mb-8 max-w-lg text-sm leading-relaxed text-white/70 sm:mb-10 sm:text-base lg:mb-12 lg:max-w-xl lg:text-lg">
               Çdo pjatë në restaurantin tonë tregon një histori të veçantë
               trashëgimie, e përgatitur me pasion dhe me standardet më të larta
               të cilësisë nga shefat tanë të shquar.
             </p>
-            <Button variant="outline" href="/#menu">
+            <Button variant="outline" href="/menu">
               Shiko Menunë
             </Button>
           </div>
 
-          <div className="relative mx-auto aspect-[4/3] w-full max-w-md overflow-hidden rounded-lg lg:mx-0 lg:max-w-none">
+          <div className="relative mx-auto aspect-[4/3] w-full max-w-md overflow-hidden rounded-lg md:max-w-lg lg:mx-0 lg:max-w-none lg:aspect-auto">
             <Image
               src="/rezervo.svg"
               alt="Tavolinë e shtruar me specialitete në Motrat Binjake"

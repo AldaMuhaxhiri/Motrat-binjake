@@ -105,7 +105,6 @@ export function DateTimePicker({
 }: DateTimePickerProps) {
   const today = useMemo(() => startOfDay(new Date()), []);
   const titleId = useId();
-  const [mounted, setMounted] = useState(false);
   const [open, setOpen] = useState(false);
   const [view, setView] = useState<PickerView>("calendar");
 
@@ -122,10 +121,6 @@ export function DateTimePicker({
     const start = today.getFullYear();
     return Array.from({ length: 3 }, (_, index) => start + index);
   }, [today]);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -174,7 +169,7 @@ export function DateTimePicker({
   const display = formatDisplay(selectedDate, time || "--:--");
 
   const modal =
-    open && mounted
+    open && typeof document !== "undefined"
       ? createPortal(
           <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
             <button
@@ -428,7 +423,7 @@ export function DateTimePicker({
 
   return (
     <div className={cn("flex flex-col gap-2", className)}>
-      <span className="text-[11px] uppercase tracking-[0.28em] text-[var(--secondary)]">
+      <span className="text-[11px] uppercase tracking-[0.28em] text-[var(--secondary)] sm:text-xs lg:text-sm">
         {label}
       </span>
 
@@ -440,7 +435,7 @@ export function DateTimePicker({
         aria-expanded={open}
         onClick={openPicker}
         className={cn(
-          "flex h-12 w-full items-center justify-between rounded-md border px-4 text-left text-sm text-white outline-none transition-colors",
+          "flex h-12 w-full items-center justify-between rounded-md border px-4 text-left text-sm text-white outline-none transition-colors lg:h-14 lg:px-5 lg:text-base",
           open
             ? "border-[var(--secondary)]/60"
             : "border-white/15 hover:border-white/25",

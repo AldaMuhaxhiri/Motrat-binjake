@@ -11,14 +11,14 @@ export const SITE = {
 } as const;
 
 export const NAV_LINKS = [
-  { label: "Menu", href: "/#menu" },
+  { label: "Menu", href: "/menu" },
   { label: "Rezervo tani", href: "/rezervo" },
   { label: "Rreth nesh", href: "/rreth-nesh" },
   { label: "Contact", href: "/kontakt" },
 ] as const;
 
 export const FOOTER_LINKS = [
-  { label: "The Menu", href: "/#menu" },
+  { label: "The Menu", href: "/menu" },
   { label: "Private Events", href: "/rezervo" },
   { label: "Contact", href: "/kontakt" },
 ] as const;

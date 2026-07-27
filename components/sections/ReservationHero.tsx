@@ -5,21 +5,24 @@ import { Dropdown } from "@/components/ui/Dropdown";
 import { Input } from "@/components/ui/Input";
 import { Section } from "@/components/ui/Section";
 
-const GUEST_OPTIONS = [1, 2, 3, 4, 5, 6, 7, 8, 10, 12].map((count) => ({
-  value: String(count),
-  label: `${count} ${count === 1 ? "Person" : "Persona"}`,
-}));
+const GUEST_OPTIONS = [
+  ...[1, 2, 3, 4, 5, 6, 7, 8, 9].map((count) => ({
+    value: String(count),
+    label: `${count} ${count === 1 ? "Person" : "Persona"}`,
+  })),
+  { value: "10+", label: "10+ Persona" },
+];
 
 export function ReservationHero() {
   return (
-    <Section className="pt-28 pb-16 sm:pt-36 sm:pb-20 lg:pt-40 lg:pb-24 xl:pt-44">
+    <Section className="pt-28 pb-16 sm:pt-36 sm:pb-20 lg:pt-32 lg:pb-20 xl:pt-36">
       <Container className="text-center">
         {/* Hero title — full container width */}
-        <div className="mb-16 sm:mb-20 lg:mb-24 xl:mb-28">
+        <div className="mb-16 sm:mb-20 lg:mb-16 xl:mb-20">
           <p className="mb-4 text-[11px] uppercase tracking-[0.35em] text-[var(--secondary)] sm:mb-5 sm:text-xs md:text-sm">
             Tavolina juaj ju pret
           </p>
-          <h1 className="text-balance text-4xl italic font-normal text-white sm:text-5xl md:text-6xl lg:text-[4.25rem] xl:text-7xl">
+          <h1 className="font-serif text-balance text-4xl italic font-normal text-white sm:text-5xl md:text-6xl lg:text-[4.25rem] xl:text-7xl">
             Rezervo Tani
           </h1>
           <div
@@ -29,7 +32,7 @@ export function ReservationHero() {
         </div>
 
         {/* Instruction copy — full container width, capped line length on huge screens */}
-        <div className="mx-auto mb-10 max-w-4xl sm:mb-12 lg:mb-14">
+        <div className="mx-auto mb-10 max-w-4xl sm:mb-12 lg:mb-12">
           <p className="mb-4 text-[11px] uppercase tracking-[0.32em] text-[var(--secondary)] sm:mb-5 sm:text-xs">
             Rezervime të thjeshta dhe të shpejta
           </p>
@@ -46,9 +49,15 @@ export function ReservationHero() {
         <div className="mx-auto w-full max-w-lg sm:max-w-xl md:max-w-2xl lg:max-w-3xl xl:max-w-4xl">
           <form
             className="rounded-xl border border-white/10 p-5 text-left sm:p-6 md:p-8 lg:p-10"
-            action="#"
+            action="https://formsubmit.co/motratbinjake.office@gmail.com"
             method="post"
           >
+            <input
+              type="hidden"
+              name="_subject"
+              value="Rezervim i ri nga Motrat Binjake"
+            />
+            <input type="hidden" name="_template" value="table" />
             <div className="grid gap-4 sm:grid-cols-2 sm:gap-5 md:gap-6">
               <Input
                 id="emri"
@@ -98,7 +107,7 @@ export function ReservationHero() {
               type="submit"
               variant="primary"
               size="lg"
-              className="mt-6 h-12 w-full sm:mt-8 sm:h-14"
+              className="mt-6 h-12 w-full sm:mt-8 sm:h-14 lg:h-16"
             >
               Rezervo Tani
             </Button>

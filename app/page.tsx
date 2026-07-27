@@ -1,4 +1,5 @@
 import { About } from "@/components/sections/About";
+import { EventsReservation } from "@/components/sections/EventsReservation";
 import { Hero } from "@/components/sections/Hero";
 import { JoinCta } from "@/components/sections/JoinCta";
 import { KidsArea } from "@/components/sections/KidsArea";
@@ -10,6 +11,7 @@ export default function HomePage() {
       <Hero />
       <About />
       <KidsArea />
+      <EventsReservation />
       <Specialties />
       <JoinCta />
     </>
